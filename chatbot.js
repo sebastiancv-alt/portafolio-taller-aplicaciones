@@ -110,6 +110,12 @@
       texto: 'Autenticación, autorización, roles y seguridad con Spring Security y JWT, y funcionalidades de gestión educativa con permisos y protección de rutas.'
     },
     {
+      titulo: 'Pruebas, Docker y despliegue del proyecto final',
+      semanas: [16],
+      claves: ['pruebas', 'pruebas integrales', 'artefactos', 'produccion', 'docker', 'contenedores', 'docker compose', 'orquestacion', 'despliegue', 'documentacion', 'manual de usuario', 'entrega final', 'conclusiones', 'backend', 'frontend'],
+      texto: 'Pruebas integrales y preparación de la aplicación, generación de artefactos de producción, introducción a Docker y contenedores, contenerización del backend y el frontend, orquestación con Docker Compose, despliegue de la aplicación, documentación técnica con manual de usuario y la entrega final con las conclusiones del proyecto.'
+    },
+    {
       titulo: 'Instalación de SQL Server y Microsoft Azure',
       semanas: [5],
       claves: ['sql server', 'sqlserver', 'azure', 'microsoft', 'instalacion', 'instalar', 'manual', 'nube', 'gestor'],
