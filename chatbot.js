@@ -45,7 +45,7 @@
     },
     {
       titulo: 'Maven y POM XML',
-      semanas: [2],
+      semanas: [2, 9, 11],
       claves: ['maven', 'pom', 'xml', 'dependencias', 'gestion de proyectos', 'construccion', 'build'],
       texto: 'Conceptos de Maven, la herramienta que automatiza la construcción y la gestión de dependencias de un proyecto, y del archivo pom.xml (Project Object Model), donde se define la configuración del proyecto.'
     },
@@ -66,6 +66,48 @@
       semanas: [9],
       claves: ['node', 'nodejs', 'npm', 'javascript', 'manual', 'word', 'docx', 'paquetes'],
       texto: 'Manual en Word sobre Node.js y npm (el gestor de paquetes de Node).'
+    },
+    {
+      titulo: 'Entorno de desarrollo Full Stack',
+      semanas: [9],
+      claves: ['instalacion', 'instalar', 'configuracion', 'jdk', 'java', 'netbeans', 'apache', 'maven', 'mysql', 'workbench', 'node', 'npm', 'react', 'full stack', 'fullstack', 'arquitectura', 'cliente servidor', 'entorno'],
+      texto: 'Instalación y configuración de las herramientas del curso: JDK, Apache NetBeans, Apache Maven, MySQL y MySQL Workbench, y Node.js con npm y React; además, una introducción al desarrollo Full Stack y a la arquitectura cliente-servidor.'
+    },
+    {
+      titulo: 'Bases de datos relacionales y MySQL',
+      semanas: [10],
+      claves: ['base de datos', 'bases de datos', 'relacional', 'relacionales', 'mysql', 'modelo entidad relacion', 'entidad relacion', 'plataforma educativa', 'tablas', 'claves primarias', 'claves foraneas', 'consultas', 'sql', 'insert', 'select', 'update', 'delete'],
+      texto: 'Fundamentos de bases de datos relacionales, diseño del modelo entidad-relación de una plataforma educativa, creación de la base de datos en MySQL, tablas con relaciones y claves primarias y foráneas, y consultas SQL (insert, select, update y delete).'
+    },
+    {
+      titulo: 'Programación con Java y POO',
+      semanas: [11],
+      claves: ['java', 'poo', 'programacion orientada a objetos', 'clases', 'objetos', 'atributos', 'metodos', 'encapsulamiento', 'herencia', 'polimorfismo', 'colecciones', 'excepciones', 'maven'],
+      texto: 'Fundamentos de programación con Java y programación orientada a objetos: clases, objetos, atributos y métodos; encapsulamiento, herencia y polimorfismo; colecciones y excepciones; y proyectos con Maven.'
+    },
+    {
+      titulo: 'Spring Boot y API REST',
+      semanas: [12],
+      claves: ['spring', 'spring boot', 'springboot', 'mvc', 'entidades', 'jpa', 'repositorios', 'servicios', 'reglas de negocio', 'controladores', 'api', 'rest', 'api rest', 'crud', 'validacion', 'excepciones', 'pruebas', 'backend'],
+      texto: 'Desarrollo del backend con Spring Boot: estructura del proyecto y patrón MVC, entidades y conexión con MySQL, repositorios con JPA, servicios y reglas de negocio, controladores y API REST, operaciones CRUD, y validación de datos, excepciones y pruebas de la API.'
+    },
+    {
+      titulo: 'Frontend con React',
+      semanas: [13],
+      claves: ['react', 'componentes', 'jsx', 'props', 'estado', 'formularios', 'eventos', 'validaciones', 'router', 'react router', 'navegacion', 'frontend'],
+      texto: 'Introducción a React y creación de un proyecto, componentes con JSX, props y estado, formularios con eventos y validaciones, y navegación con React Router.'
+    },
+    {
+      titulo: 'Integración de React con Spring Boot',
+      semanas: [14],
+      claves: ['react', 'spring boot', 'fetch', 'axios', 'conexion', 'integracion', 'crud', 'frontend', 'backend', 'full stack'],
+      texto: 'Conexión del frontend en React con el backend en Spring Boot usando Fetch o Axios, e implementación del CRUD desde React.'
+    },
+    {
+      titulo: 'Seguridad con Spring Security y JWT',
+      semanas: [15],
+      claves: ['seguridad', 'spring security', 'jwt', 'autenticacion', 'autorizacion', 'roles', 'permisos', 'proteccion de rutas', 'gestion educativa', 'token'],
+      texto: 'Autenticación, autorización, roles y seguridad con Spring Security y JWT, y funcionalidades de gestión educativa con permisos y protección de rutas.'
     },
     {
       titulo: 'Instalación de SQL Server y Microsoft Azure',
@@ -189,7 +231,9 @@
         if (match(d.tk, t)) { sc += idf[t]; cov += idf[t]; if (match(d.tt, t)) sc += idf[t] * 0.5; }
       });
       return { d, sc, cov: cov / total };
-    }).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc);
+    }).filter(x => x.sc > 0).sort((a, b) => (Math.abs(b.sc - a.sc) < 1e-9)
+      ? ((b.d.kind === 'tema') - (a.d.kind === 'tema'))
+      : b.sc - a.sc);
   }
 
   /* ──────────────── RESPUESTAS ──────────────── */
@@ -371,7 +415,8 @@
     ];
     const pideTipo = tipos.find(x => x[1].test(q));
     const pideLista = t('\\b(archivos?|trabajos?|entregas?|que hay|lista|listado|cuales|muestra|dame|todos)\\b');
-    if (pideTipo && !t('\\b(que es|que son|explica|trata)\\b') && (pideLista || q.split(' ').length <= 3)) {
+    const sobrantes = tokens(q).filter(w => !/^(pdf|png|sql|zip|docx|word|figma|enlace|enlac|link|imagen|captura|foto|script|comprimido|informe|inform|archivo|trabajo|entrega|lista|listado|cuales|muestra|dame|todos|semana|unidad|documento|manual)$/.test(w));
+    if (pideTipo && !sobrantes.length && !t('\\b(que es|que son|explica|trata)\\b') && (pideLista || q.split(' ').length <= 3)) {
       if (t('\\bcuant[ao]s?\\b')) {
         const f = D.archivos.filter(pideTipo[2]);
         return { texto: `Hay **${plural(f.length, 'archivo', 'archivos')} ${pideTipo[0]}**.`, archivos: f.slice(0, 25) };
