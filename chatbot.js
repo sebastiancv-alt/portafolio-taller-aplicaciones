@@ -56,64 +56,10 @@
       texto: 'Actividades 1 y 2 de la semana 3: determinar el importe a pagar, el importe de la compra, el descuento y los obsequios (lapiceros y caramelos), más dos proyectos comprimidos: la tienda (Act1) y el viaje (Act2).'
     },
     {
-      titulo: 'Prototipos en Figma de sistemas de gestión',
-      semanas: [9],
-      claves: ['figma', 'prototipo', 'figma make', 'sistema', 'inventario', 'control de inventario', 'academica', 'gestion academica', 'ventas', 'carrito', 'reservas', 'citas', 'unidad 2'],
-      texto: 'Cuatro diseños en Figma de sistemas web: Sistema de Control de Inventario, Sistema de Gestión Académica, Sistema de Ventas con Carrito y Sistema de Reservas y Citas (los dos primeros en Figma Make y los dos últimos como prototipos).'
-    },
-    {
-      titulo: 'Node.js y npm',
-      semanas: [9],
-      claves: ['node', 'nodejs', 'npm', 'javascript', 'manual', 'word', 'docx', 'paquetes'],
-      texto: 'Manual en Word sobre Node.js y npm (el gestor de paquetes de Node).'
-    },
-    {
-      titulo: 'Entorno de desarrollo Full Stack',
-      semanas: [9],
-      claves: ['instalacion', 'instalar', 'configuracion', 'jdk', 'java', 'netbeans', 'apache', 'maven', 'mysql', 'workbench', 'node', 'npm', 'react', 'full stack', 'fullstack', 'arquitectura', 'cliente servidor', 'entorno'],
-      texto: 'Instalación y configuración de las herramientas del curso: JDK, Apache NetBeans, Apache Maven, MySQL y MySQL Workbench, y Node.js con npm y React; además, una introducción al desarrollo Full Stack y a la arquitectura cliente-servidor.'
-    },
-    {
-      titulo: 'Bases de datos relacionales y MySQL',
-      semanas: [10],
-      claves: ['base de datos', 'bases de datos', 'relacional', 'relacionales', 'mysql', 'modelo entidad relacion', 'entidad relacion', 'plataforma educativa', 'tablas', 'claves primarias', 'claves foraneas', 'consultas', 'sql', 'insert', 'select', 'update', 'delete'],
-      texto: 'Fundamentos de bases de datos relacionales, diseño del modelo entidad-relación de una plataforma educativa, creación de la base de datos en MySQL, tablas con relaciones y claves primarias y foráneas, y consultas SQL (insert, select, update y delete).'
-    },
-    {
-      titulo: 'Programación con Java y POO',
-      semanas: [11],
-      claves: ['java', 'poo', 'programacion orientada a objetos', 'clases', 'objetos', 'atributos', 'metodos', 'encapsulamiento', 'herencia', 'polimorfismo', 'colecciones', 'excepciones', 'maven'],
-      texto: 'Fundamentos de programación con Java y programación orientada a objetos: clases, objetos, atributos y métodos; encapsulamiento, herencia y polimorfismo; colecciones y excepciones; y proyectos con Maven.'
-    },
-    {
-      titulo: 'Spring Boot y API REST',
-      semanas: [12],
-      claves: ['spring', 'spring boot', 'springboot', 'mvc', 'entidades', 'jpa', 'repositorios', 'servicios', 'reglas de negocio', 'controladores', 'api', 'rest', 'api rest', 'crud', 'validacion', 'excepciones', 'pruebas', 'backend'],
-      texto: 'Desarrollo del backend con Spring Boot: estructura del proyecto y patrón MVC, entidades y conexión con MySQL, repositorios con JPA, servicios y reglas de negocio, controladores y API REST, operaciones CRUD, y validación de datos, excepciones y pruebas de la API.'
-    },
-    {
-      titulo: 'Frontend con React',
-      semanas: [13],
-      claves: ['react', 'componentes', 'jsx', 'props', 'estado', 'formularios', 'eventos', 'validaciones', 'router', 'react router', 'navegacion', 'frontend'],
-      texto: 'Introducción a React y creación de un proyecto, componentes con JSX, props y estado, formularios con eventos y validaciones, y navegación con React Router.'
-    },
-    {
-      titulo: 'Integración de React con Spring Boot',
-      semanas: [14],
-      claves: ['react', 'spring boot', 'fetch', 'axios', 'conexion', 'integracion', 'crud', 'frontend', 'backend', 'full stack'],
-      texto: 'Conexión del frontend en React con el backend en Spring Boot usando Fetch o Axios, e implementación del CRUD desde React.'
-    },
-    {
-      titulo: 'Seguridad con Spring Security y JWT',
-      semanas: [15],
-      claves: ['seguridad', 'spring security', 'jwt', 'autenticacion', 'autorizacion', 'roles', 'permisos', 'proteccion de rutas', 'gestion educativa', 'token'],
-      texto: 'Autenticación, autorización, roles y seguridad con Spring Security y JWT, y funcionalidades de gestión educativa con permisos y protección de rutas.'
-    },
-    {
-      titulo: 'Pruebas, Docker y despliegue del proyecto final',
+      titulo: 'Nexus Academy: página de inicio y login',
       semanas: [16],
-      claves: ['pruebas', 'pruebas integrales', 'artefactos', 'produccion', 'docker', 'contenedores', 'docker compose', 'orquestacion', 'despliegue', 'documentacion', 'manual de usuario', 'entrega final', 'conclusiones', 'backend', 'frontend'],
-      texto: 'Pruebas integrales y preparación de la aplicación, generación de artefactos de producción, introducción a Docker y contenedores, contenerización del backend y el frontend, orquestación con Docker Compose, despliegue de la aplicación, documentación técnica con manual de usuario y la entrega final con las conclusiones del proyecto.'
+      claves: ['nexus', 'academy', 'nexus academy', 'landing', 'pagina de inicio', 'login', 'inicio de sesion', 'tailwind', 'google', 'facebook', 'plataforma educativa', 'entrega final', 'proyecto final'],
+      texto: 'Página de inicio (landing) y pantalla de login de la plataforma educativa Nexus Academy, hecha en un solo archivo HTML con Tailwind CSS, con acceso visual con Google y Facebook. Junto a ella está el proyecto comprimido de la entrega final.'
     },
     {
       titulo: 'Instalación de SQL Server y Microsoft Azure',
@@ -202,13 +148,19 @@
             descargable: !!dl && !ver
           };
         });
-        unidad.semanas.push({ num, unidad: unidad.num, entregada: w.classList.contains('done'), archivos });
+        unidad.semanas.push({ num, unidad: unidad.num, entregada: w.classList.contains('done'), archivos,
+          tema: txt(w, '.week-topic'), descripcion: txt(w, '.week-desc') });
       });
       unidades.push(unidad);
     });
     const semanas = unidades.flatMap(u => u.semanas).sort((a, b) => a.num - b.num);
     return { perfil, unidades, semanas, archivos: semanas.flatMap(s => s.archivos) };
   }
+
+  /* Convierte la descripción escrita en cada semana (.week-desc) en un tema consultable */
+  const temasDePagina = D => D.semanas.filter(s => s.tema && s.descripcion).map(s => ({
+    titulo: s.tema, texto: s.descripcion, semanas: [s.num], claves: [], todos: true
+  }));
 
   /* ──────────────── BÚSQUEDA (para preguntas libres) ──────────────── */
   function buscar(q, D) {
@@ -217,7 +169,7 @@
       kind: 'archivo', ref: a, titulo: a.nombre,
       texto: `${a.nombre} ${a.archivo} ${a.tipo} semana ${a.semana} unidad ${a.unidad}`
     }));
-    TEMAS.forEach(t => docs.push({
+    [...TEMAS, ...temasDePagina(D)].forEach(t => docs.push({
       kind: 'tema', ref: t, titulo: t.titulo,
       texto: `${t.titulo} ${t.claves.join(' ')} ${t.texto}`
     }));
@@ -249,6 +201,7 @@
 
   function archivosDeTema(D, t) {
     const deSemana = D.archivos.filter(a => t.semanas.includes(a.semana));
+    if (t.todos) return deSemana;
     const claves = [t.titulo, ...t.claves].map(norm).filter(Boolean);
     const coincide = a => {
       const txt = norm(`${a.nombre} ${a.archivo}`);
@@ -278,7 +231,7 @@
     const s = D.semanas.find(x => x.num === n);
     if (!s) return { texto: `La semana ${n} no está en este portafolio. Las semanas publicadas son: ${rangos(D.semanas.map(x => x.num))}.` };
     if (!s.entregada) return { texto: `**Semana ${n}** (Unidad ${s.unidad}): todavía no tiene archivos, está **pendiente**.` };
-    const tem = temasDe(D, n);
+    const tem = s.descripcion ? [{ titulo: s.tema, texto: s.descripcion }] : temasDe(D, n);
     let t = `**Semana ${n}** (Unidad ${s.unidad}) · entregada con **${plural(s.archivos.length, 'trabajo', 'trabajos')}**.`;
     if (tem.length) t += '\n\n' + tem.map(x => `**${x.titulo}:** ${x.texto}`).join('\n\n');
     return { texto: t, archivos: s.archivos };
@@ -337,7 +290,9 @@
 
   function respResumen(D) {
     const ent = entregadas(D);
-    const temas = TEMAS.filter(t => t.semanas.some(s => ent.some(e => e.num === s)));
+    const conDescripcion = new Set(D.semanas.filter(s => s.tema).map(s => s.num));
+    const temas = [...TEMAS.filter(t => t.semanas.some(s => ent.some(e => e.num === s)) && !t.semanas.every(s => conDescripcion.has(s))),
+      ...temasDePagina(D)].sort((a, b) => a.semanas[0] - b.semanas[0]);
     return {
       texto: `Este portafolio reúne los trabajos de **Taller de Aplicaciones 1** de **${D.perfil.nombre}**. Hay **${plural(D.archivos.length, 'archivo', 'archivos')}** en ${plural(ent.length, 'semana', 'semanas')} entregadas (${contarPorTipo(D.archivos)}).\n\n**Temas trabajados:**\n` +
         temas.map(t => `• ${t.titulo} (${listaSemanas(t.semanas).replace('la semana', 'sem.').replace('las semanas', 'sem.')})`).join('\n') +
@@ -448,7 +403,7 @@
       l.push(`Semana ${s.num} (Unidad ${s.unidad}): ${s.entregada ? 'entregada' : 'pendiente'}`);
       s.archivos.forEach(a => l.push(`  - ${a.nombre} [${a.tipo}] ${a.archivo}`));
     });
-    TEMAS.forEach(t => l.push(`Tema: ${t.titulo}. ${t.texto}`));
+    [...TEMAS, ...temasDePagina(D)].forEach(t => l.push(`Tema: ${t.titulo}. ${t.texto}`));
     return l.join('\n');
   }
 
