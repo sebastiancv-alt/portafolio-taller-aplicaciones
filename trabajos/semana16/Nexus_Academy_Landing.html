@@ -1,221 +1,537 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexus Academy · Conecta. Aprende. Evoluciona.</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>
-tailwind.config = { theme: { extend: {
-  fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','sans-serif'] },
-  colors: { navy: '#0F172A', cyan: { DEFAULT: '#06B6D4', dark: '#0891B2' }, mint: '#10B981' }
-}}}
-</script>
-<style>
-  .hero-bg{background:radial-gradient(900px 480px at 85% -10%,rgba(6,182,212,.28),transparent 60%),radial-gradient(700px 400px at -10% 10%,rgba(16,185,129,.16),transparent 60%),#0F172A}
-  .modal-card{animation:pop .22s ease}
-  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="description" content="Nexus Academy: cursos, docentes, seguimiento de progreso y certificados en una sola plataforma educativa." />
+  <title>Nexus Academy · Conecta. Aprende. Evoluciona.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: { DEFAULT: '#0F172A', deep: '#0B1224', soft: '#1E293B' },
+            brand: { DEFAULT: '#06B6D4', ink: '#0E7490', soft: '#ECFEFF' },
+            leaf: { DEFAULT: '#10B981', ink: '#047857', soft: '#ECFDF5' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-padding-top: 5rem; }
+    /* El anillo de progreso se dibuja una sola vez al cargar la página */
+    .ring-fill { stroke-dasharray: 213.63; stroke-dashoffset: 59.8; animation: ring-draw 1.4s cubic-bezier(.2,.7,.2,1) .35s both; }
+    @keyframes ring-draw { from { stroke-dashoffset: 213.63; } }
+    .bar-grow { transform-origin: bottom; animation: bar-grow .8s cubic-bezier(.2,.7,.2,1) .6s both; }
+    @keyframes bar-grow { from { transform: scaleY(0); } }
+    @keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+    .modal-card { animation: modal-in .22s ease-out; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ring-fill, .bar-grow, .modal-card { animation: none; }
+    }
+  </style>
 </head>
-<body class="font-sans text-slate-700 bg-white antialiased">
 
-<!-- NAVBAR -->
-<header class="fixed top-0 inset-x-0 z-40 bg-navy/90 backdrop-blur border-b border-white/10">
-  <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-    <a href="#inicio" class="flex items-center gap-2.5 text-white font-extrabold text-lg tracking-tight">
-      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan to-mint grid place-items-center shadow-lg shadow-cyan/30">
-        <svg class="w-5 h-5 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6.5 7.5 11 17.2M17.5 7.5 13 17.2M7 6h10"/></svg>
-      </span>
-      Nexus <span class="text-cyan">Academy</span>
-    </a>
-    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-      <a href="#caracteristicas" class="hover:text-white transition">Características</a>
-      <a href="#estadisticas" class="hover:text-white transition">Comunidad</a>
-      <a href="#contacto" class="hover:text-white transition">Contacto</a>
-    </div>
-    <div class="flex items-center gap-2">
-      <button data-open-login class="hidden sm:inline-flex px-4 py-2 text-sm font-semibold text-white rounded-lg border border-white/20 hover:bg-white/10 transition">Iniciar sesión</button>
-      <button data-open-login class="px-4 py-2 text-sm font-semibold text-navy rounded-lg bg-cyan hover:bg-cyan-dark hover:text-white transition shadow-lg shadow-cyan/25">Registrarse</button>
-    </div>
-  </nav>
-</header>
+<body class="bg-white font-sans text-slate-700 antialiased">
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-navy">Saltar al contenido</a>
 
-<!-- HERO -->
-<section id="inicio" class="hero-bg pt-32 pb-24 text-white">
-  <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-14 items-center">
-    <div>
-      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-cyan">
-        <span class="w-2 h-2 rounded-full bg-mint animate-pulse"></span> Plataforma educativa 2026
-      </span>
-      <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight">
-        Conecta. Aprende. <span class="bg-gradient-to-r from-cyan to-mint bg-clip-text text-transparent">Evoluciona.</span>
-      </h1>
-      <p class="mt-5 text-lg text-slate-300 max-w-xl leading-relaxed">
-        Nexus Academy reúne cursos, docentes y seguimiento de tu progreso en un solo lugar, para que aprendas a tu ritmo y obtengas certificados con validez real.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <button data-open-login class="px-6 py-3 rounded-xl bg-cyan text-navy font-bold hover:bg-white transition shadow-xl shadow-cyan/30">Comenzar gratis</button>
-        <a href="#caracteristicas" class="px-6 py-3 rounded-xl border border-white/25 font-semibold hover:bg-white/10 transition">Ver características</a>
-      </div>
-      <div class="mt-8 flex items-center gap-3 text-sm text-slate-400">
-        <div class="flex -space-x-2">
-          <span class="w-8 h-8 rounded-full bg-cyan border-2 border-navy"></span>
-          <span class="w-8 h-8 rounded-full bg-mint border-2 border-navy"></span>
-          <span class="w-8 h-8 rounded-full bg-indigo-400 border-2 border-navy"></span>
-          <span class="w-8 h-8 rounded-full bg-amber-400 border-2 border-navy"></span>
-        </div>
-        <span>Más de <b class="text-white">12 000</b> estudiantes ya aprenden con nosotros</span>
-      </div>
-    </div>
-
-    <!-- Tarjeta decorativa del panel -->
-    <div class="relative">
-      <div class="absolute -inset-4 bg-gradient-to-tr from-cyan/30 to-mint/20 blur-3xl rounded-full"></div>
-      <div class="relative bg-white rounded-2xl shadow-2xl p-5 text-slate-700">
-        <div class="flex items-center justify-between">
-          <div><p class="text-xs text-slate-400">Bienvenido de nuevo</p><p class="font-bold text-navy">Mi progreso</p></div>
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-mint/15 text-mint">En curso</span>
-        </div>
-        <div class="mt-5 space-y-4">
-          <div><div class="flex justify-between text-sm font-medium"><span>Desarrollo Full Stack</span><span class="text-cyan-dark">82%</span></div><div class="h-2 mt-1.5 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-cyan" style="width:82%"></div></div></div>
-          <div><div class="flex justify-between text-sm font-medium"><span>Bases de datos con MySQL</span><span class="text-mint">100%</span></div><div class="h-2 mt-1.5 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-mint" style="width:100%"></div></div></div>
-          <div><div class="flex justify-between text-sm font-medium"><span>Docker y despliegue</span><span class="text-cyan-dark">45%</span></div><div class="h-2 mt-1.5 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-cyan" style="width:45%"></div></div></div>
-        </div>
-        <div class="mt-5 flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
-          <span class="w-10 h-10 rounded-lg bg-mint/15 text-mint grid place-items-center text-lg">🎓</span>
-          <div class="text-sm"><p class="font-semibold text-navy">Certificado disponible</p><p class="text-slate-400 text-xs">Bases de datos con MySQL</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CARACTERÍSTICAS -->
-<section id="caracteristicas" class="py-24 bg-slate-50">
-  <div class="max-w-6xl mx-auto px-5">
-    <div class="text-center max-w-2xl mx-auto">
-      <p class="text-sm font-bold text-cyan-dark uppercase tracking-widest">Todo en un solo lugar</p>
-      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">Una plataforma pensada para aprender mejor</h2>
-      <p class="mt-3 text-slate-500">Herramientas modernas para estudiantes y docentes, sin complicaciones.</p>
-    </div>
-    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <article class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
-        <span class="w-12 h-12 rounded-xl bg-cyan/10 text-cyan-dark grid place-items-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h5"/></svg></span>
-        <h3 class="mt-4 font-bold text-navy">Cursos</h3>
-        <p class="mt-2 text-sm text-slate-500 leading-relaxed">Catálogo de cursos con videos, lecturas y evaluaciones, disponibles las 24 horas.</p>
-      </article>
-      <article class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
-        <span class="w-12 h-12 rounded-xl bg-mint/10 text-mint grid place-items-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span>
-        <h3 class="mt-4 font-bold text-navy">Docentes</h3>
-        <p class="mt-2 text-sm text-slate-500 leading-relaxed">Aprende con docentes verificados y recibe retroalimentación directa en tus tareas.</p>
-      </article>
-      <article class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
-        <span class="w-12 h-12 rounded-xl bg-cyan/10 text-cyan-dark grid place-items-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>
-        <h3 class="mt-4 font-bold text-navy">Seguimiento de progreso</h3>
-        <p class="mt-2 text-sm text-slate-500 leading-relaxed">Visualiza tu avance, tus calificaciones y lo que te falta para completar cada curso.</p>
-      </article>
-      <article class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
-        <span class="w-12 h-12 rounded-xl bg-mint/10 text-mint grid place-items-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8"/></svg></span>
-        <h3 class="mt-4 font-bold text-navy">Certificados</h3>
-        <p class="mt-2 text-sm text-slate-500 leading-relaxed">Obtén certificados digitales verificables al terminar tus cursos y compártelos.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ESTADÍSTICAS -->
-<section id="estadisticas" class="py-20 bg-navy text-white">
-  <div class="max-w-6xl mx-auto px-5 grid sm:grid-cols-3 gap-8 text-center">
-    <div><p class="text-5xl font-extrabold text-cyan">12 400+</p><p class="mt-2 text-slate-300 font-medium">Estudiantes activos</p></div>
-    <div><p class="text-5xl font-extrabold text-mint">320+</p><p class="mt-2 text-slate-300 font-medium">Cursos disponibles</p></div>
-    <div><p class="text-5xl font-extrabold text-cyan">85+</p><p class="mt-2 text-slate-300 font-medium">Docentes expertos</p></div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="py-20">
-  <div class="max-w-4xl mx-auto px-5 text-center">
-    <h2 class="text-3xl font-extrabold text-navy tracking-tight">¿Listo para evolucionar?</h2>
-    <p class="mt-3 text-slate-500">Crea tu cuenta en menos de un minuto y empieza tu primer curso hoy.</p>
-    <button data-open-login class="mt-7 px-7 py-3 rounded-xl bg-navy text-white font-bold hover:bg-cyan-dark transition shadow-lg">Crear mi cuenta</button>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer id="contacto" class="bg-navy text-slate-400 text-sm">
-  <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-    <p class="font-bold text-white">Nexus <span class="text-cyan">Academy</span> <span class="font-normal text-slate-400">· Conecta. Aprende. Evoluciona.</span></p>
-    <p>soporte@nexusacademy.edu · © 2026 Nexus Academy</p>
-  </div>
-</footer>
-
-<!-- MODAL LOGIN -->
-<div id="login-modal" class="hidden fixed inset-0 z-50 bg-navy/70 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="login-title">
-  <div class="min-h-full grid place-items-center">
-    <div class="modal-card relative w-full max-w-md bg-white rounded-3xl shadow-2xl p-7 sm:p-9">
-      <button id="login-close" class="absolute top-4 right-4 w-9 h-9 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 text-2xl leading-none" aria-label="Cerrar">&times;</button>
-      <div class="text-center">
-        <span class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-cyan to-mint grid place-items-center shadow-lg shadow-cyan/30">
-          <svg class="w-6 h-6 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6.5 7.5 11 17.2M17.5 7.5 13 17.2M7 6h10"/></svg>
+  <!-- ═════════ NAVBAR ═════════ -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-navy/90 backdrop-blur">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Principal">
+      <a href="#inicio" class="flex items-center gap-2.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 18V6l12 12V6" />
+            <circle cx="6" cy="18" r="1.6" fill="#0F172A" /><circle cx="6" cy="6" r="1.6" fill="#0F172A" />
+            <circle cx="18" cy="18" r="1.6" fill="#0F172A" /><circle cx="18" cy="6" r="1.6" fill="#0F172A" />
+          </svg>
         </span>
-        <h2 id="login-title" class="mt-4 text-2xl font-extrabold text-navy">Bienvenido a Nexus Academy</h2>
-        <p class="mt-1 text-sm text-slate-500">Inicia sesión para continuar aprendiendo</p>
-      </div>
+        <span class="text-lg font-bold tracking-tight text-white">Nexus Academy</span>
+      </a>
 
-      <form id="login-form" class="mt-7 space-y-4" novalidate>
+      <ul class="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
+        <li><a href="#caracteristicas" class="rounded transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">Características</a></li>
+        <li><a href="#cifras" class="rounded transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">Cifras</a></li>
+        <li><a href="#contacto" class="rounded transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">Contacto</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" data-open="login" class="rounded-lg px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Iniciar sesión</button>
+        <button type="button" data-open="register" class="rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-navy shadow-lg shadow-brand/20 transition hover:bg-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Registrarse</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- ═════════ HERO ═════════ -->
+    <section id="inicio" class="relative overflow-hidden bg-navy">
+      <!-- Red de nodos: la idea de "nexo" -->
+      <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-60" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g stroke="#06B6D4" stroke-opacity=".22" stroke-width="1" fill="none">
+          <path d="M80 120 L260 220 L430 90 L610 190 L790 70 L980 170 L1130 60" />
+          <path d="M260 220 L330 400 L520 330 L610 190" />
+          <path d="M520 330 L700 450 L880 340 L980 170" />
+          <path d="M330 400 L210 560 L420 620 L700 450" />
+          <path d="M880 340 L1010 520 L850 640 L700 450" />
+          <path d="M1010 520 L1150 430 L1130 60" />
+        </g>
+        <g fill="#06B6D4">
+          <circle cx="80" cy="120" r="3" fill-opacity=".5" /><circle cx="260" cy="220" r="4" fill-opacity=".6" />
+          <circle cx="430" cy="90" r="3" fill-opacity=".4" /><circle cx="610" cy="190" r="5" fill-opacity=".7" />
+          <circle cx="790" cy="70" r="3" fill-opacity=".4" /><circle cx="980" cy="170" r="4" fill-opacity=".6" />
+          <circle cx="1130" cy="60" r="3" fill-opacity=".4" /><circle cx="330" cy="400" r="4" fill-opacity=".5" />
+          <circle cx="520" cy="330" r="3" fill-opacity=".5" /><circle cx="700" cy="450" r="5" fill-opacity=".7" />
+          <circle cx="880" cy="340" r="3" fill-opacity=".5" /><circle cx="210" cy="560" r="3" fill-opacity=".4" />
+          <circle cx="420" cy="620" r="4" fill-opacity=".5" /><circle cx="1010" cy="520" r="4" fill-opacity=".6" />
+          <circle cx="850" cy="640" r="3" fill-opacity=".4" /><circle cx="1150" cy="430" r="3" fill-opacity=".4" />
+        </g>
+      </svg>
+      <div class="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-brand/10 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-10 lg:pb-28 lg:pt-20">
         <div>
-          <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">Correo electrónico</label>
-          <input id="email" type="email" required placeholder="tu@correo.com" autocomplete="email" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-cyan focus:ring-4 focus:ring-cyan/15 outline-none transition">
-        </div>
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="password" class="text-sm font-semibold text-slate-700">Contraseña</label>
-            <a href="#" class="text-xs font-semibold text-cyan-dark hover:underline">¿Olvidaste tu contraseña?</a>
+          <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-slate-200">
+            <span class="h-2 w-2 rounded-full bg-leaf" aria-hidden="true"></span>
+            Matrículas abiertas para el ciclo 2027-I
+          </p>
+
+          <h1 class="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <span class="block">Conecta.</span>
+            <span class="block">Aprende.</span>
+            <span class="block">Evoluciona.</span>
+          </h1>
+
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
+            Nexus Academy reúne tus cursos, a tus docentes y tu progreso en un solo lugar, para que estudies a tu ritmo y sepas siempre qué sigue.
+          </p>
+
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <button type="button" data-open="register" class="rounded-xl bg-brand px-6 py-3.5 text-base font-semibold text-navy shadow-lg shadow-brand/25 transition hover:bg-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Crear cuenta gratis</button>
+            <button type="button" data-open="login" class="rounded-xl border border-white/20 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Iniciar sesión</button>
           </div>
-          <input id="password" type="password" required placeholder="••••••••" autocomplete="current-password" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-cyan focus:ring-4 focus:ring-cyan/15 outline-none transition">
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-cyan text-navy font-bold hover:bg-cyan-dark hover:text-white transition shadow-lg shadow-cyan/25">Iniciar sesión</button>
-        <p id="login-msg" class="hidden text-center text-sm font-medium"></p>
-      </form>
 
-      <div class="my-6 flex items-center gap-3 text-xs text-slate-400 uppercase tracking-wider">
-        <span class="flex-1 h-px bg-slate-200"></span>o continúa con<span class="flex-1 h-px bg-slate-200"></span>
+          <div class="mt-10 flex items-center gap-4 text-sm text-slate-300">
+            <div class="flex -space-x-2" aria-hidden="true">
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-cyan-200 text-xs font-bold text-navy ring-2 ring-navy">AL</span>
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-emerald-200 text-xs font-bold text-navy ring-2 ring-navy">JR</span>
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-slate-200 text-xs font-bold text-navy ring-2 ring-navy">MC</span>
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-sky-200 text-xs font-bold text-navy ring-2 ring-navy">DP</span>
+            </div>
+            <p>Más de <strong class="font-semibold text-white">12 000 estudiantes</strong> ya aprenden aquí.</p>
+          </div>
+        </div>
+
+        <!-- Panel de ejemplo: así se ve tu semana de estudio -->
+        <div class="relative mx-auto w-full max-w-md lg:ml-auto lg:mr-0">
+          <div class="overflow-hidden rounded-2xl bg-white shadow-2xl shadow-black/40 ring-1 ring-white/10">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+              <div class="flex items-center gap-3">
+                <span class="grid h-10 w-10 place-items-center rounded-full bg-navy text-sm font-semibold text-white" aria-hidden="true">VM</span>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">Hola, Valeria</p>
+                  <p class="text-xs text-slate-500">Tu semana de estudio</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-leaf-soft px-2.5 py-1 text-xs font-semibold text-leaf-ink">
+                <span class="h-1.5 w-1.5 rounded-full bg-leaf" aria-hidden="true"></span>Racha de 6 días
+              </span>
+            </div>
+
+            <div class="space-y-5 p-5">
+              <div class="flex items-center gap-4 rounded-xl border border-slate-200 p-4">
+                <div class="relative h-[84px] w-[84px] shrink-0">
+                  <svg viewBox="0 0 84 84" class="h-full w-full -rotate-90" aria-hidden="true">
+                    <circle cx="42" cy="42" r="34" fill="none" stroke="#E2E8F0" stroke-width="8" />
+                    <circle class="ring-fill" cx="42" cy="42" r="34" fill="none" stroke="#06B6D4" stroke-width="8" stroke-linecap="round" />
+                  </svg>
+                  <span class="absolute inset-0 grid place-items-center text-lg font-bold text-slate-900">72%</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="font-semibold leading-snug text-slate-900">Desarrollo Full Stack con React y Spring Boot</p>
+                  <p class="mt-1 text-sm text-slate-500">18 de 25 lecciones completadas</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 rounded-xl bg-slate-50 p-4">
+                <span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-leaf" aria-hidden="true"></span>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">Clase en vivo hoy, 7:00 p. m.</p>
+                  <p class="text-sm text-slate-500">API REST con Spring Boot · Prof. Rosa Huamán</p>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-xs font-semibold text-slate-500">Horas de estudio esta semana</p>
+                <div class="mt-3 flex h-20 items-end justify-between gap-2" role="img" aria-label="Gráfico de horas de estudio por día de la semana">
+                  <div class="flex flex-1 flex-col items-center gap-1.5"><div class="bar-grow w-full rounded-md bg-brand/70" style="height:45%"></div><span class="text-[11px] text-slate-400">L</span></div>
+                  <div class="flex flex-1 flex-col items-center gap-1.5"><div class="bar-grow w-full rounded-md bg-brand/70" style="height:70%"></div><span class="text-[11px] text-slate-400">M</span></div>
+                  <div class="flex flex-1 flex-col items-center gap-1.5"><div class="bar-grow w-full rounded-md bg-brand/70" style="height:55%"></div><span class="text-[11px] text-slate-400">X</span></div>
+                  <div class="flex flex-1 flex-col items-center gap-1.5"><div class="bar-grow w-full rounded-md bg-brand/70" style="height:85%"></div><span class="text-[11px] text-slate-400">J</span></div>
+                  <div class="flex flex-1 flex-col items-center gap-1.5"><div class="bar-grow w-full rounded-md bg-brand" style="height:100%"></div><span class="text-[11px] font-semibold text-slate-700">V</span></div>
+                  <div class="flex flex-1 flex-col items-center gap-1.5"><div class="bar-grow w-full rounded-md bg-slate-200" style="height:20%"></div><span class="text-[11px] text-slate-400">S</span></div>
+                  <div class="flex flex-1 flex-col items-center gap-1.5"><div class="bar-grow w-full rounded-md bg-slate-200" style="height:12%"></div><span class="text-[11px] text-slate-400">D</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-xl shadow-black/30 ring-1 ring-slate-200 sm:-left-8">
+            <span class="grid h-9 w-9 place-items-center rounded-full bg-leaf-soft text-leaf-ink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Certificado listo</p>
+              <p class="text-xs text-slate-500">Docker y despliegue</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ CARACTERÍSTICAS ═════════ -->
+    <section id="caracteristicas" class="bg-white py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+        <div class="lg:sticky lg:top-28 lg:self-start">
+          <h2 class="text-3xl font-bold tracking-tight text-navy sm:text-4xl">Todo lo que necesitas para aprender, en un solo lugar</h2>
+          <p class="mt-4 max-w-md text-lg leading-relaxed text-slate-600">Dejas de saltar entre apps, correos y hojas de cálculo. Estudias, consultas y compruebas tu avance desde la misma plataforma.</p>
+          <button type="button" data-open="register" class="mt-8 rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-navy/20 transition hover:bg-navy-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Crear mi cuenta</button>
+        </div>
+
+        <ul class="divide-y divide-slate-200 border-y border-slate-200">
+          <li class="flex gap-5 py-7">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-ink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z" /><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" /></svg>
+            </span>
+            <div>
+              <h3 class="text-lg font-semibold text-navy">Cursos</h3>
+              <p class="mt-1.5 max-w-xl leading-relaxed text-slate-600">Rutas completas de programación, bases de datos y diseño, con lecciones cortas, ejercicios guiados y proyectos que puedes mostrar en tu portafolio.</p>
+            </div>
+          </li>
+          <li class="flex gap-5 py-7">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-ink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7" /><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8" /></svg>
+            </span>
+            <div>
+              <h3 class="text-lg font-semibold text-navy">Docentes</h3>
+              <p class="mt-1.5 max-w-xl leading-relaxed text-slate-600">Profesores con experiencia real en la industria que resuelven tus dudas, dan clases en vivo y revisan tus entregas con comentarios claros.</p>
+            </div>
+          </li>
+          <li class="flex gap-5 py-7">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-ink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18" /><rect x="5" y="12" width="3.5" height="8" rx="1" /><rect x="10.25" y="8" width="3.5" height="12" rx="1" /><rect x="15.5" y="4" width="3.5" height="16" rx="1" /></svg>
+            </span>
+            <div>
+              <h3 class="text-lg font-semibold text-navy">Seguimiento de progreso</h3>
+              <p class="mt-1.5 max-w-xl leading-relaxed text-slate-600">Mira tu avance en cada curso, tus próximas entregas y tu constancia semana a semana, para saber qué toca hoy sin pensarlo.</p>
+            </div>
+          </li>
+          <li class="flex gap-5 py-7">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-leaf-soft text-leaf-ink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6" /><path d="M8.5 14.2 7 22l5-3 5 3-1.5-7.8" /><polyline points="9.5 9 11.2 10.7 14.5 7.3" /></svg>
+            </span>
+            <div>
+              <h3 class="text-lg font-semibold text-navy">Certificados</h3>
+              <p class="mt-1.5 max-w-xl leading-relaxed text-slate-600">Al terminar cada ruta recibes un certificado verificable con código único, listo para compartir en LinkedIn o adjuntar a tu CV.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═════════ ESTADÍSTICAS ═════════ -->
+    <section id="cifras" class="bg-navy py-16 sm:py-20" aria-labelledby="cifras-titulo">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 id="cifras-titulo" class="max-w-xl text-2xl font-bold tracking-tight text-white sm:text-3xl">Una comunidad que crece cada ciclo</h2>
+        <dl class="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/10">
+          <div class="sm:pr-8">
+            <dd class="text-5xl font-extrabold tabular-nums tracking-tight text-white">12 480</dd>
+            <dt class="mt-2 text-base text-slate-300">estudiantes activos</dt>
+          </div>
+          <div class="sm:px-8">
+            <dd class="text-5xl font-extrabold tabular-nums tracking-tight text-white">320</dd>
+            <dt class="mt-2 text-base text-slate-300">cursos publicados</dt>
+          </div>
+          <div class="sm:pl-8">
+            <dd class="text-5xl font-extrabold tabular-nums tracking-tight text-white">180</dd>
+            <dt class="mt-2 text-base text-slate-300">docentes verificados</dt>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ═════════ LLAMADO FINAL ═════════ -->
+    <section class="bg-white py-20 sm:py-24">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <h2 class="text-3xl font-bold tracking-tight text-navy sm:text-4xl">Tu próximo curso empieza cuando tú quieras</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">Crea tu cuenta, elige una ruta y empieza hoy con tu primera lección. No necesitas tarjeta.</p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <button type="button" data-open="register" class="rounded-xl bg-brand px-6 py-3.5 text-base font-semibold text-navy shadow-lg shadow-brand/25 transition hover:bg-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Crear cuenta gratis</button>
+          <button type="button" data-open="login" class="rounded-xl border border-slate-300 px-6 py-3.5 text-base font-semibold text-navy transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Ya tengo cuenta</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═════════ FOOTER ═════════ -->
+  <footer id="contacto" class="bg-navy">
+    <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-start md:justify-between">
+      <div class="max-w-sm">
+        <p class="flex items-center gap-2.5 text-lg font-bold text-white">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18V6l12 12V6" /></svg>
+          </span>
+          Nexus Academy
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">Conecta. Aprende. Evoluciona. Plataforma educativa full-stack construida con React y Spring Boot.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-10 text-sm sm:gap-16">
+        <div>
+          <p class="font-semibold text-white">Plataforma</p>
+          <ul class="mt-3 space-y-2 text-slate-400">
+            <li><a href="#caracteristicas" class="transition hover:text-white">Características</a></li>
+            <li><a href="#cifras" class="transition hover:text-white">Cifras</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Contacto</p>
+          <ul class="mt-3 space-y-2 text-slate-400">
+            <li><a href="mailto:hola@nexusacademy.example" class="transition hover:text-white">hola@nexusacademy.example</a></li>
+            <li>Lima, Perú</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-slate-400 sm:flex-row sm:justify-between sm:px-6">
+        <p>© 2026 Nexus Academy. Proyecto académico de demostración.</p>
+        <p><a href="#" class="hover:text-white">Términos</a> · <a href="#" class="hover:text-white">Privacidad</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═════════ MODAL: LOGIN / REGISTRO ═════════ -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-end justify-center overflow-y-auto p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-backdrop" class="fixed inset-0 bg-navy/70 backdrop-blur-sm" aria-hidden="true"></div>
+
+    <div class="modal-card relative my-auto w-full max-w-md rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl sm:p-8">
+      <button type="button" id="modal-close" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></svg>
+      </button>
+
+      <div class="flex items-center gap-2.5">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-navy" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#06B6D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18V6l12 12V6" /></svg>
+        </span>
+        <span class="text-base font-bold tracking-tight text-navy">Nexus Academy</span>
       </div>
 
-      <div class="grid grid-cols-2 gap-3">
-        <button type="button" class="flex items-center justify-center gap-2.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50 hover:shadow transition">
-          <svg class="w-5 h-5" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      <h2 id="modal-title" class="mt-6 text-2xl font-bold tracking-tight text-navy">Inicia sesión</h2>
+      <p id="modal-sub" class="mt-1 text-sm text-slate-500">Bienvenido de nuevo. Continúa donde lo dejaste.</p>
+
+      <div class="mt-6 grid gap-3 sm:grid-cols-2">
+        <button type="button" data-social="Google" class="flex items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+          <svg viewBox="0 0 48 48" class="h-5 w-5" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" /><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" /><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" /><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" /></svg>
           Google
         </button>
-        <button type="button" class="flex items-center justify-center gap-2.5 py-2.5 rounded-xl bg-[#1877F2] text-white font-semibold text-sm hover:bg-[#166FE5] hover:shadow transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+        <button type="button" data-social="Facebook" class="flex items-center justify-center gap-2.5 rounded-xl bg-[#1877F2] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#166FE5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1877F2]">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
           Facebook
         </button>
       </div>
 
-      <p class="mt-6 text-center text-sm text-slate-500">¿No tienes cuenta? <a href="#" class="font-bold text-cyan-dark hover:underline">Crear cuenta</a></p>
+      <div class="my-6 flex items-center gap-3 text-xs text-slate-400" role="separator">
+        <span class="h-px flex-1 bg-slate-200"></span>o continúa con tu correo<span class="h-px flex-1 bg-slate-200"></span>
+      </div>
+
+      <form id="auth-form" class="space-y-4" novalidate>
+        <div data-only="register" class="hidden">
+          <label for="f-name" class="block text-sm font-medium text-slate-700">Nombre completo</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Valeria Montoya" class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30" />
+        </div>
+
+        <div>
+          <label for="f-email" class="block text-sm font-medium text-slate-700">Correo electrónico</label>
+          <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com" class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between">
+            <label for="f-pass" class="block text-sm font-medium text-slate-700">Contraseña</label>
+            <button type="button" id="forgot" data-only="login" class="rounded text-sm font-medium text-brand-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand">¿Olvidaste tu contraseña?</button>
+          </div>
+          <div class="relative mt-1.5">
+            <input id="f-pass" name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres" class="block w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-3.5 pr-12 text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30" />
+            <button type="button" id="toggle-pass" class="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-xl text-slate-500 hover:text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand" aria-label="Mostrar contraseña" aria-pressed="false">
+              <svg id="eye-on" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+              <svg id="eye-off" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22" /><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="form-error" class="hidden rounded-lg bg-red-50 px-3.5 py-2.5 text-sm text-red-700" role="alert"></p>
+
+        <button type="submit" id="submit-btn" class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-base font-semibold text-navy shadow-lg shadow-brand/25 transition hover:bg-cyan-300 disabled:cursor-wait disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Iniciar sesión</button>
+      </form>
+
+      <p id="notice" class="mt-4 hidden rounded-lg bg-leaf-soft px-3.5 py-2.5 text-sm text-leaf-ink" role="status"></p>
+
+      <p class="mt-6 text-center text-sm text-slate-500">
+        <span id="switch-text">¿Aún no tienes cuenta?</span>
+        <button type="button" id="switch-btn" class="font-semibold text-brand-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand">Crear cuenta</button>
+      </p>
     </div>
   </div>
-</div>
 
-<script>
-  const modal = document.getElementById('login-modal');
-  const open  = () => { modal.classList.remove('hidden'); document.body.style.overflow = 'hidden'; setTimeout(() => document.getElementById('email').focus(), 50); };
-  const close = () => { modal.classList.add('hidden'); document.body.style.overflow = ''; };
-  document.querySelectorAll('[data-open-login]').forEach(b => b.addEventListener('click', open));
-  document.getElementById('login-close').addEventListener('click', close);
-  modal.addEventListener('click', e => { if (e.target === modal || e.target.parentElement === modal) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  // Login solo visual
-  document.getElementById('login-form').addEventListener('submit', e => {
-    e.preventDefault();
-    const msg = document.getElementById('login-msg');
-    const ok = document.getElementById('email').value.includes('@') && document.getElementById('password').value.length >= 4;
-    msg.className = 'text-center text-sm font-medium ' + (ok ? 'text-mint' : 'text-red-500');
-    msg.textContent = ok ? 'Demostración visual: el inicio de sesión real se conecta al backend Spring Boot.' : 'Ingresa un correo válido y tu contraseña.';
-  });
-  document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
-</script>
+  <script>
+    (function () {
+      const $ = (s, r = document) => r.querySelector(s);
+      const modal = $('#modal'), form = $('#auth-form');
+      const title = $('#modal-title'), sub = $('#modal-sub');
+      const submitBtn = $('#submit-btn'), notice = $('#notice'), errorBox = $('#form-error');
+      const switchText = $('#switch-text'), switchBtn = $('#switch-btn');
+      const nameInput = $('#f-name'), passInput = $('#f-pass');
+      let mode = 'login', lastFocus = null, timer = null;
+
+      const TEXTOS = {
+        login: {
+          title: 'Inicia sesión', sub: 'Bienvenido de nuevo. Continúa donde lo dejaste.',
+          button: 'Iniciar sesión', switchText: '¿Aún no tienes cuenta?', switchBtn: 'Crear cuenta',
+          autocomplete: 'current-password'
+        },
+        register: {
+          title: 'Crea tu cuenta', sub: 'Empieza gratis. Solo te toma un minuto.',
+          button: 'Crear cuenta', switchText: '¿Ya tienes una cuenta?', switchBtn: 'Iniciar sesión',
+          autocomplete: 'new-password'
+        }
+      };
+
+      function setMode(m) {
+        mode = m;
+        const t = TEXTOS[m];
+        title.textContent = t.title;
+        sub.textContent = t.sub;
+        submitBtn.textContent = t.button;
+        switchText.textContent = t.switchText;
+        switchBtn.textContent = t.switchBtn;
+        passInput.setAttribute('autocomplete', t.autocomplete);
+        nameInput.required = m === 'register';
+        document.querySelectorAll('[data-only]').forEach(el => {
+          el.classList.toggle('hidden', el.dataset.only !== m);
+        });
+        hideMessages();
+      }
+
+      function hideMessages() {
+        notice.classList.add('hidden');
+        errorBox.classList.add('hidden');
+      }
+
+      function showNotice(text) {
+        errorBox.classList.add('hidden');
+        notice.textContent = text;
+        notice.classList.remove('hidden');
+      }
+
+      function openModal(m) {
+        lastFocus = document.activeElement;
+        setMode(m);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => (m === 'register' ? nameInput : $('#f-email')).focus(), 30);
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        clearTimeout(timer);
+        submitBtn.disabled = false;
+        form.reset();
+        resetPassToggle();
+        hideMessages();
+        if (lastFocus) lastFocus.focus();
+      }
+
+      function resetPassToggle() {
+        passInput.type = 'password';
+        $('#eye-on').classList.remove('hidden');
+        $('#eye-off').classList.add('hidden');
+        $('#toggle-pass').setAttribute('aria-pressed', 'false');
+        $('#toggle-pass').setAttribute('aria-label', 'Mostrar contraseña');
+      }
+
+      /* Abrir desde cualquier botón con data-open */
+      document.addEventListener('click', e => {
+        const b = e.target.closest('[data-open]');
+        if (b) openModal(b.dataset.open);
+      });
+
+      $('#modal-close').addEventListener('click', closeModal);
+      $('#modal-backdrop').addEventListener('click', closeModal);
+      switchBtn.addEventListener('click', () => setMode(mode === 'login' ? 'register' : 'login'));
+
+      /* Mostrar / ocultar contraseña */
+      $('#toggle-pass').addEventListener('click', e => {
+        const show = passInput.type === 'password';
+        passInput.type = show ? 'text' : 'password';
+        $('#eye-on').classList.toggle('hidden', show);
+        $('#eye-off').classList.toggle('hidden', !show);
+        e.currentTarget.setAttribute('aria-pressed', String(show));
+        e.currentTarget.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+      });
+
+      /* El login es solo visual: se valida el formulario y se muestra un aviso */
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        hideMessages();
+        const email = $('#f-email').value.trim();
+        if (mode === 'register' && !nameInput.value.trim()) return showError('Escribe tu nombre completo.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Escribe un correo válido, por ejemplo nombre@correo.com.');
+        if (passInput.value.length < 6) return showError('La contraseña debe tener al menos 6 caracteres.');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = mode === 'login' ? 'Ingresando…' : 'Creando cuenta…';
+        timer = setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = TEXTOS[mode].button;
+          showNotice('Vista de demostración: este formulario aún no está conectado al servidor (Spring Boot).');
+        }, 900);
+      });
+
+      function showError(text) {
+        errorBox.textContent = text;
+        errorBox.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('[data-social]').forEach(b => {
+        b.addEventListener('click', () => showNotice('Acceso con ' + b.dataset.social + ': disponible cuando el login se conecte al servidor.'));
+      });
+      $('#forgot').addEventListener('click', () => showNotice('Aquí se enviaría un enlace para restablecer la contraseña al correo indicado.'));
+
+      /* Teclado: Esc cierra y Tab no se sale del modal */
+      document.addEventListener('keydown', e => {
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (e.key !== 'Tab') return;
+        const f = [...modal.querySelectorAll('button, input, a[href]')].filter(el => !el.disabled && el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    })();
+  </script>
 </body>
 </html>

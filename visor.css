@@ -1,0 +1,184 @@
+/* ═══════════ VISOR DE IMÁGENES (ZOOM) ═══════════
+   Botón "Zoom" de cada imagen + pantalla de vista ampliada.
+   Usa las variables de colores de styles.css (con valores de respaldo). */
+
+/* ── Botón Zoom en las filas de archivos ── */
+.btn-zoom {
+  gap: 6px;
+  color: var(--accent-blue, #4f9fff);
+  border-color: rgba(79, 159, 255, 0.4);
+  background: rgba(79, 159, 255, 0.08);
+}
+.btn-zoom svg { width: 15px; height: 15px; flex-shrink: 0; }
+.btn-zoom:hover {
+  border-color: var(--accent-blue, #4f9fff);
+  background: rgba(79, 159, 255, 0.18);
+}
+
+/* ── Pantalla del visor ── */
+.vz {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  flex-direction: column;
+  background: #050712;
+  color: var(--text-primary, #e8eaf6);
+  font-family: var(--font-main, 'Inter', sans-serif);
+}
+.vz.open { display: flex; }
+
+.vz-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--glass-border, rgba(140, 160, 255, 0.18));
+  background: rgba(14, 8, 32, 0.9);
+  flex-wrap: wrap;
+}
+
+.vz-title {
+  flex: 1;
+  min-width: 140px;
+}
+.vz-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vz-count {
+  margin-top: 2px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  color: var(--text-muted, #7986cb);
+}
+
+.vz-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary, #e8eaf6);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border, rgba(140, 160, 255, 0.18));
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+.vz-btn svg { width: 18px; height: 18px; }
+.vz-btn:hover:not(:disabled) {
+  border-color: var(--glass-border-h, rgba(168, 85, 247, 0.45));
+  background: rgba(168, 85, 247, 0.15);
+}
+.vz-btn:disabled { opacity: 0.35; cursor: default; }
+.vz-btn:focus-visible { outline: 2px solid var(--accent-blue, #4f9fff); outline-offset: 2px; }
+
+.vz-zoom-label {
+  min-width: 52px;
+  text-align: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  color: var(--text-muted, #7986cb);
+}
+
+.vz-close { margin-left: 4px; }
+
+/* ── Escenario donde se mueve la imagen ── */
+.vz-stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.vz-stage.dragging { cursor: grabbing; }
+
+.vz-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform;
+  -webkit-user-drag: none;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6);
+  background: #fff;
+}
+
+.vz-msg {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted, #7986cb);
+}
+.vz-msg.show { display: flex; }
+
+/* ── Flechas anterior / siguiente ── */
+.vz-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(14, 8, 32, 0.75);
+  border: 1px solid var(--glass-border, rgba(140, 160, 255, 0.18));
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  z-index: 2;
+}
+.vz-nav svg { width: 22px; height: 22px; }
+.vz-nav:hover:not(:disabled) { background: rgba(168, 85, 247, 0.35); }
+.vz-nav:disabled { display: none; }
+.vz-nav:focus-visible { outline: 2px solid var(--accent-blue, #4f9fff); outline-offset: 2px; }
+.vz-prev { left: 12px; }
+.vz-next { right: 12px; }
+
+.vz-help {
+  padding: 7px 14px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted, #7986cb);
+  border-top: 1px solid var(--glass-border, rgba(140, 160, 255, 0.18));
+  background: rgba(14, 8, 32, 0.9);
+}
+
+body.vz-lock { overflow: hidden; }
+
+@media (max-width: 640px) {
+  .vz-bar { padding: 8px 10px; }
+  .vz-nav { width: 38px; height: 54px; }
+  .vz-prev { left: 6px; }
+  .vz-next { right: 6px; }
+  .vz-help { display: none; }
+  .vz-hide-sm { display: none; }
+}
